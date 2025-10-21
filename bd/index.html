@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffb6c1, #b19cd9);
+            color: #4a2c5e;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .great-vibes {
+            font-family: 'Great Vibes', cursive;
+        }
+        
+        .heart {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        .form-container {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.5);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #ff6b8b, #ff8e53);
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-card {
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="relative overflow-y-auto">
+    <!-- Floating hearts background -->
+    <div id="hearts-container"></div>
+    
+    <!-- Audio element (autoplay will work only if user interacts first) -->
+    <audio id="bgMusic" loop>
+  <source src="Happy Birthday My Love  - Friz Love.mp3" type="audio/mpeg">
+</audio>
+
+    
+    <!-- Music toggle button -->
+    <button id="musicToggle" class="fixed bottom-4 right-4 z-50 bg-white bg-opacity-30 rounded-full p-3 shadow-lg">
+        <p>Click here</p>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" />
+        </svg>
+    </button>
+    
+    <div class="min-h-screen flex flex-col items-center justify-center px-4 py-12">
+        <div class="w-full max-w-3xl mx-auto">
+            <!-- Main content -->
+            <div class="text-center mb-12 fade-in">
+                <h1 class="great-vibes text-5xl md:text-6xl text-white mb-6">Hey love 💕</h1>
+                <p class="text-xl md:text-2xl text-white mb-8">Your birthday is almost here! </p>
+                
+                <!-- Countdown -->
+                <div class="flex justify-center space-x-4 mb-8" id="countdown">
+                    <div class="text-center">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form -->
+            <form action="https://api.web3forms.com/submit" method="POST" id="birthdayForm" class="form-container p-6 md:p-8 mb-12 fade-in" style="animation-delay: 0.3s;">
+                <input type="hidden" name="access_key" value="abf20c02-e56e-4b67-827d-fa4e634a800d">
+                <!-- <input type="hidden" name="redirect" value="https://example.com/thank-you"> -->
+                <input type="hidden" name="subject" value="Birthday Questionnaire Answers">
+                
+                <div class="space-y-8">
+                    <!-- Question 1 -->
+                    <div class="question-card p-6 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm">
+                        <label class="block text-lg font-medium text-black mb-3">What's your favourite colour palette lately? 🎨</label>
+                        <input type="text" name="favourite_colors" class="form-input w-full px-4 py-3 rounded-lg">
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div class="question-card p-6 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm">
+                        <label class="block text-lg font-medium text-black mb-3">How would you rate this year so far?</label>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <input type="radio" id="surprise" name="Year Rate" value="Very wonderful" class="mr-2">
+                                <label for="surprise" class="text-black">It has been wonderful</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="planned" name="Year Rate" value="Grateful" class="mr-2">
+                                <label for="planned" class="text-black">Not really great but i'm grateful</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="both" name="Year Rate" value="Very horrible" class="mr-2">
+                                <label for="both" class="text-black">Very horrible</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div class="question-card p-6 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm">
+                        <label class="block text-lg font-medium text-black mb-3">What's one thing that instantly makes you smile? 😊</label>
+                        <textarea name="smile_trigger" rows="2" class="form-input w-full px-4 py-3 rounded-lg"></textarea>
+                    </div>
+                    
+                    <!-- Question 4 -->
+                    <div class="question-card p-6 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm">
+                        <label class="block text-lg font-medium text-black mb-3">What is most important to you apart from family?</label>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <input type="radio" id="relaxing" name="Most important thing" value="Best friends" class="mr-2">
+                                <label for="relaxing" class="text-black">Best friends</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="adventure" name="Most important thing" value="School" class="mr-2">
+                                <label for="adventure" class="text-black">School</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="radio" id="combo" name="Most important thing" value="Yourself" class="mr-2">
+                                <label for="combo" class="text-black">Yourself</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 5 -->
+                    <div class="question-card p-6 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm">
+                        <label class="block text-lg font-medium text-black mb-3">What is your biggest fear? 💭</label>
+                        <textarea name="Biggest Fear" rows="2" class="form-input w-full px-4 py-3 rounded-lg"></textarea>
+                    </div>
+                    
+                    <!-- Question 6 -->
+                    <div class="question-card p-6 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm">
+                        <label class="block text-lg font-medium text-black mb-3">What is your greatest pride? 🌸</label>
+                        <input type="text" name="Greatest Pride" class="form-input w-full px-4 py-3 rounded-lg">
+                    </div>
+                    
+                    <!-- Question 7 -->
+                    <div class="question-card p-6 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm">
+                        <label class="block text-lg font-medium text-black mb-3">How would you describe me? 😁</label>
+                        <textarea name="Describing me" rows="3" class="form-input w-full px-4 py-3 rounded-lg"></textarea>
+                    </div>
+                </div>
+                
+                <div class="mt-10 text-center">
+                    <button type="submit" class="submit-btn px-8 py-3 rounded-full text-white font-medium text-lg shadow-lg">
+                        Submit Your Answers 💖
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Hidden thank you message (shown after form submission) -->
+            <div id="thankYouMessage" class="hidden text-center p-8 rounded-xl bg-white bg-opacity-20 backdrop-blur-sm fade-in">
+                <h2 class="great-vibes text-4xl text-white mb-4">Thank you, Bby girrl 💖</h2>
+                <p class="text-xl text-white mb-6">Remember to visit this same site on your birthday morning</p>
+                <div class="flex justify-center space-x-4" id="thankYouCountdown"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random size between 10 and 30px
+                const size = Math.random() * 20 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                // Random position
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.top = `${Math.random() * 100}vh`;
+                
+                // Random animation delay
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                
+                // Random opacity
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                // Heart shape using emoji (could use SVG for better quality)
+                heart.innerHTML = '❤️';
+                heart.style.fontSize = `${size}px`;
+                heart.style.lineHeight = `${size}px`;
+                heart.style.textAlign = 'center';
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // Countdown to birthday (set your girlfriend's birthday date)
+        function updateCountdown() {
+            // Set the birthday date (month is 0-indexed, so 11 = December)
+            const birthday = new Date(2025, 9, 26); // October = 9 (months are 0-indexed)
+ // Example: December 25th
+            const now = new Date();
+            
+            // If birthday has passed this year, set for next year
+            if (now > birthday) {
+                birthday.setFullYear(birthday.getFullYear() + 1);
+            }
+            
+            const diff = birthday - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // Update thank you countdown if visible
+            if (!document.getElementById('thankYouMessage').classList.contains('hidden')) {
+                document.getElementById('thankYouCountdown').innerHTML = `
+                    <div class="text-center">
+                        <div class="countdown-number">${days}</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="countdown-number">${hours}</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="countdown-number">${minutes}</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="countdown-number">${seconds}</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Music toggle
+        document.getElementById('musicToggle').addEventListener('click', function() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play();
+                this.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                `;
+            } else {
+                music.pause();
+                this.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" />
+                    </svg>
+                `;
+            }
+        });
+        
+        // Form submission
+        document.getElementById('birthdayForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const form = e.target;
+  const formData = new FormData(form);
+
+  // Send to Web3Forms
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    body: formData
+  });
+
+  if (response.ok) {
+    // Hide form and show thank-you message
+    form.classList.add("hidden");
+    document.getElementById("thankYouMessage").classList.remove("hidden");
+    document.getElementById("thankYouMessage").scrollIntoView({ behavior: "smooth" });
+  } else {
+    alert("Oops! Something went wrong. Please try again later.");
+  }
+});
+
+            
+            // Scroll to thank you message
+        //     document.getElementById('thankYouMessage').scrollIntoView({ behavior: 'smooth' });
+            
+        //     return false;
+        // });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Add fade-in class to all elements with the class after a delay
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    el.classList.add('opacity-100');
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
